@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정희준 | Portfolio</title>
+  <meta name="description" content="한국외국어대학교 컴퓨터공학부 정희준의 포트폴리오" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-soft: #171a21;
+      --card: #1c2029;
+      --line: #2a2f3a;
+      --text: #e8eaf0;
+      --muted: #9aa3b2;
+      --accent: #5b8cff;
+      --accent-2: #34d399;
+    }
+    [data-theme="light"] {
+      --bg: #f7f8fb;
+      --bg-soft: #eef0f5;
+      --card: #ffffff;
+      --line: #e1e4ec;
+      --text: #1a1d24;
+      --muted: #5f6878;
+      --accent: #2f5fe0;
+      --accent-2: #0f9f6e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .menu { display: flex; gap: 22px; align-items: center; font-size: 14px; color: var(--muted); }
+    .menu a:hover { color: var(--text); }
+    .theme-btn {
+      background: var(--card); border: 1px solid var(--line); color: var(--text);
+      border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 14px;
+    }
+    @media (max-width: 640px) { .menu a { display: none; } }
+
+    /* HERO */
+    .hero { padding: 110px 0 90px; }
+    .hero .tag {
+      display: inline-block; font-size: 13px; color: var(--accent-2);
+      border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-bottom: 22px;
+    }
+    .hero h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.2; letter-spacing: -1.5px; font-weight: 800; }
+    .hero h1 .hl { color: var(--accent); }
+    .hero p { margin-top: 20px; font-size: 18px; color: var(--muted); max-width: 620px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .chip {
+      font-size: 13px; padding: 6px 12px; border-radius: 8px;
+      background: var(--bg-soft); border: 1px solid var(--line); color: var(--muted);
+    }
+
+    /* SECTIONS */
+    section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .sec-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 32px; }
+    .sec-title .num { color: var(--accent); font-weight: 700; font-size: 14px; }
+    .sec-title h2 { font-size: 28px; letter-spacing: -0.8px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
+    .info { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .info .k { font-size: 13px; color: var(--muted); }
+    .info .v { font-weight: 600; margin-top: 2px; }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 26px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px;
+      width: 2px; background: var(--line);
+    }
+    .t-item { position: relative; margin-bottom: 30px; }
+    .t-item:last-child { margin-bottom: 0; }
+    .t-item::before {
+      content: ""; position: absolute; left: -26px; top: 7px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--muted);
+    }
+    .t-item.now::before { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .t-date { font-size: 13px; color: var(--muted); }
+    .t-title { font-size: 18px; font-weight: 700; margin-top: 2px; }
+    .t-desc { color: var(--muted); font-size: 15px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px;
+      border-radius: 6px; margin-left: 6px; vertical-align: middle;
+    }
+    .badge.blue { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+    .badge.green { background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); }
+    .badge.gray { background: var(--bg-soft); color: var(--muted); }
+
+    /* CARDS */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 24px; transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card .icon { font-size: 26px; }
+    .card h3 { font-size: 18px; margin-top: 10px; letter-spacing: -0.3px; }
+    .card .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .card p { font-size: 15px; color: var(--muted); margin-top: 12px; }
+    .card ul { margin-top: 10px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .tags span { font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--bg-soft); color: var(--muted); }
+
+    /* CERT */
+    .cert {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px;
+    }
+    .cert h3 { font-size: 18px; }
+    .cert .meta { font-size: 14px; color: var(--muted); }
+    .cert .date { font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    /* CONTACT */
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); }
+    .btns { display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--line); background: var(--card);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { opacity: .85; }
+
+    footer { padding: 36px 0; text-align: center; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+    /* reveal animation */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+    .reveal.show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#" class="logo">Heejun<span>.</span></a>
+      <div class="menu">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#activities">Activities</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeBtn" aria-label="테마 전환">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap reveal">
+      <span class="tag">● 한국외국어대학교 컴퓨터공학부 재학 중</span>
+      <h1>안녕하세요,<br />개발자 <span class="hl">정희준</span>입니다.</h1>
+      <p>
+        고등학교 때부터 소프트웨어를 공부하며 꾸준히 코드를 써 왔습니다.
+        알고리즘 문제 해결, 동아리 활동, 실제 서비스 QA까지 직접 부딪히며
+        배우는 것을 좋아합니다.
+      </p>
+      <div class="chips">
+        <span class="chip">🧩 Algorithm</span>
+        <span class="chip">🌐 Web Development</span>
+        <span class="chip">🔍 QA / Testing</span>
+        <span class="chip">🎮 Game Software</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap reveal">
+      <div class="sec-title"><span class="num">01</span><h2>About Me</h2></div>
+      <div class="about-grid">
+        <div class="info"><div class="k">이름</div><div class="v">정희준 (Jeong Heejun)</div></div>
+        <div class="info"><div class="k">출생</div><div class="v">2003년</div></div>
+        <div class="info"><div class="k">소속</div><div class="v">한국외국어대학교 컴퓨터공학부</div></div>
+        <div class="info"><div class="k">자격증</div><div class="v">프로그래밍기능사</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap reveal">
+      <div class="sec-title"><span class="num">02</span><h2>Education</h2></div>
+      <div class="timeline">
+        <div class="t-item now">
+          <div class="t-date">2023.03 ~ 현재</div>
+          <div class="t-title">한국외국어대학교 <span class="badge blue">재학</span></div>
+          <div class="t-desc">컴퓨터공학부</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date">2022.03 ~ 2022.12</div>
+          <div class="t-title">중부대학교 <span class="badge gray">중퇴</span></div>
+          <div class="t-desc">게임소프트웨어학과</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date">2019.03 ~ 2021.12</div>
+          <div class="t-title">경기상업고등학교 <span class="badge green">졸업</span></div>
+          <div class="t-desc">스마트소프트웨어학과</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATION -->
+  <section id="certification">
+    <div class="wrap reveal">
+      <div class="sec-title"><span class="num">03</span><h2>Certification</h2></div>
+      <div class="cert">
+        <div>
+          <h3>📜 프로그래밍기능사</h3>
+          <div class="meta">검정형 · 한국산업인력공단</div>
+        </div>
+        <div class="date">2021.07.16</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section id="activities">
+    <div class="wrap reveal">
+      <div class="sec-title"><span class="num">04</span><h2>Activities</h2></div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🏕️</div>
+          <h3>HUFS CODE MASTER 여름 알고리즘 캠프</h3>
+          <div class="meta">2026 · 한국외국어대학교</div>
+          <p>여름 방학 동안 진행된 알고리즘 캠프에 참여하여 자료구조와 알고리즘 문제 해결 역량을 집중적으로 키웠습니다.</p>
+          <div class="tags"><span>Algorithm</span><span>Problem Solving</span></div>
+        </div>
+        <div class="card">
+          <div class="icon">🌱</div>
+          <h3>NC 설립 멤버</h3>
+          <div class="meta">2023</div>
+          <p>NC의 설립 멤버로 참여해 초기 조직 구성과 활동 기반을 함께 만들었습니다.</p>
+          <div class="tags"><span>Founding Member</span><span>Teamwork</span></div>
+        </div>
+        <div class="card">
+          <div class="icon">🧊</div>
+          <h3>N-cube 멤버</h3>
+          <div class="meta">2026</div>
+          <p>N-cube 멤버로 활동하며 함께 공부하고 프로젝트를 진행하고 있습니다.</p>
+          <div class="tags"><span>Community</span><span>Collaboration</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap reveal">
+      <div class="sec-title"><span class="num">05</span><h2>Projects</h2></div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">📢</div>
+          <h3>모집중 — 서비스 QA <span class="badge blue">진행 중</span></h3>
+          <div class="meta">한국외대 동아리 · 프로젝트 모집 플랫폼</div>
+          <p>한국외대 학생 실명 기반의 동아리·스터디·프로젝트 모집 및 협업 플랫폼 ‘모집중’의 QA를 맡고 있습니다. 낮은 신뢰도, 노쇼, 여러 앱에 흩어진 모집 소통 문제를 한곳에서 해결하는 서비스입니다.</p>
+          <ul>
+            <li>모집 게시판·지원서 빌더·칸반식 지원자 관리 기능 테스트</li>
+            <li>통합 캘린더, 그룹 허브(채팅·파일 공유·일정 투표), DM·알림 기능 검증</li>
+            <li>버그 리포트 및 사용자 관점의 UX 개선점 제안</li>
+          </ul>
+          <div class="tags"><span>QA</span><span>React</span><span>TypeScript</span><span>tRPC</span><span>PostgreSQL</span></div>
+          <div class="tags"><a class="btn" style="font-size:13px;padding:6px 12px" href="https://github.com/flo3r04/mojibjung" target="_blank" rel="noopener">🐙 GitHub 저장소 보기</a></div>
+        </div>
+        <div class="card">
+          <div class="icon">🥕</div>
+          <h3>중고거래 웹사이트</h3>
+          <div class="meta">개인 프로젝트 · 당근마켓 클론</div>
+          <p>당근마켓과 비슷한 중고거래 웹사이트를 직접 만들었습니다. 상품 등록부터 목록·상세 보기까지 웹 서비스의 전체 흐름을 경험했습니다.</p>
+          <ul>
+            <li>상품 등록 / 목록 / 상세 페이지 구현</li>
+            <li>※ 현재 원본 코드와 배포본은 소실되었습니다</li>
+          </ul>
+          <div class="tags"><span>Web</span><span>Full-stack</span><span>Clone</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact reveal">
+      <div class="sec-title" style="justify-content:center"><span class="num">06</span><h2>Contact</h2></div>
+      <p>함께 이야기 나누고 싶으시다면 언제든 연락 주세요!</p>
+      <div class="btns">
+        <!-- 아래 주소를 본인 것으로 바꿔 주세요 -->
+        <a class="btn primary" href="mailto:your-email@example.com">✉️ Email</a>
+        <a class="btn" href="https://github.com/your-github-id" target="_blank" rel="noopener">🐙 GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> 정희준. Built with GitHub Pages.
+  </footer>
+
+  <script>
+    // 연도 자동 표시
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 다크/라이트 테마 전환
+    const btn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved === "light") { root.setAttribute("data-theme", "light"); btn.textContent = "🌙"; }
+    btn.addEventListener("click", () => {
+      const light = root.getAttribute("data-theme") === "light";
+      if (light) { root.removeAttribute("data-theme"); btn.textContent = "☀️"; }
+      else { root.setAttribute("data-theme", "light"); btn.textContent = "🌙"; }
+      try { localStorage.setItem("theme", light ? "dark" : "light"); } catch (e) {}
+    });
+
+    // 스크롤 등장 애니메이션
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

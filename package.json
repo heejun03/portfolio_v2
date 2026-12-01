@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-oop",
+  "version": "1.0.0",
+  "description": "정희준 포트폴리오 - 객체지향 개선 버전",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/domain.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}
